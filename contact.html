@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hot Wheels Vault | Contact Us</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="contact.js">
+  
+</head>
+
+<style>
+  * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #f4f5f7;
+      color: #141414;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    
+
+
+    
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid #e51d2a;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-container {
+      min-height: 72px;
+      padding: 12px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-decoration: none;
+      color: #0073ffd0;
+    }
+
+    .logo span {
+      color: #e51d2a;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333333;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #e51d2a;
+    }
+
+    
+
+
+
+
+    .contact-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 45px 5%;
+      background: linear-gradient(120deg, #f8f9fb, #f4f5f7, #ffffff);
+    }
+
+    .contact-content {
+      width: 100%;
+      max-width: 1140px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #0073ffd0;
+    }
+
+    .section-title h2 span {
+      color: #e51d2a;
+    }
+
+    .section-title p {
+      color: #555555;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Two Column Layout */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 28px;
+    }
+
+    .contact-info,
+    .feedback-form {
+      background-color: #ffffff;
+      border: 1px solid #dcdfe4;
+      border-top: 4px solid #e51d2a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+      border-radius: 12px;
+      padding: 28px 32px;
+    }
+
+    .contact-info h2,
+    .feedback-form h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #141414;
+    }
+
+    
+
+
+
+    .contact-description {
+      color: #555555;
+      line-height: 1.65;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .contact-detail span {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(229, 29, 42, 0.1);
+      border-radius: 8px;
+      font-size: 20px;
+      color: #e51d2a;
+    }
+
+    .contact-detail h3 {
+      font-size: 16px;
+      margin-bottom: 3px;
+      color: #141414;
+    }
+
+    .contact-detail p {
+      font-size: 14px;
+      color: #555555;
+      font-weight: 600;
+    }
+
+    .contact-note {
+      background-color: #fff8f8;
+      border-left: 3px solid #e51d2a;
+      padding: 16px 18px;
+      margin-top: 26px;
+      border-radius: 5px;
+    }
+
+    .contact-note h3 {
+      color: #e51d2a;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .contact-note p {
+      color: #444444;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    
+
+
+
+    .feedback-form p {
+      color: #555555;
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background-color: #f9fafb;
+      border: 1px solid #cfd4dc;
+      border-radius: 6px;
+      color: #141414;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #e51d2a;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 105px;
+    }
+
+    .feedback-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #e51d2a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .feedback-btn:hover {
+      background-color: #c4121e;
+    }
+
+    .feedback-btn span {
+      margin-left: 8px;
+    }
+
+    .feedback-status {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .feedback-status.success {
+      color: #15803d;
+    }
+
+    .feedback-status.error {
+      color: #dc2626;
+    }
+
+   
+
+
+
+    footer {
+      padding: 20px 5%;
+      text-align: center;
+      background-color: #ffffff;
+      border-top: 2px solid #e51d2a;
+      color: #555555;
+    }
+
+    footer strong {
+      font-family: 'Orbitron', sans-serif;
+      color: #141414;
+      font-size: 18px;
+    }
+
+    footer p {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer small {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #777777;
+    }
+
+    
+
+
+    @media (max-width: 850px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      .contact-info,
+      .feedback-form {
+        padding: 22px;
+      }
+
+      .section-title h2 {
+        font-size: 26px;
+      }
+    }
+</style>
+
+<body>
+  <header>
+    <div class="header-container">
+      <a href="index.html" class="logo">HOT WHEELS <span>VAULT</span></a>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" style="color: #0073ffd0;">About</a>
+        <a href="services.html" style="color: #e51d2a;">Services</a>
+        <a href="contact.html" style="color: #fff200;">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="contact-section">
+    <div class="contact-content">
+      <div class="section-title">
+        <h2>CONTACT <span>US</span></h2>
+        <p>Have questions? Send us your inquiries and we'll be happy to help.</p>
+      </div>
+
+      <div class="contact-container">
+        <div class="contact-info">
+          <h2>GET IN TOUCH</h2>
+          <p class="contact-description">
+            Welcome to Hot Wheels Vault! Whether you have questions about our
+            car collections, website features, or suggestions, feel free to contact us.
+          </p>
+
+          <div class="contact-detail">
+            <span>✉</span>
+            <div>
+              <h3>Email Address</h3>
+              <p>hotwheelsvault@example.com</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>📍</span>
+            <div>
+              <h3>Location</h3>
+              <p>Philippines</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <span>🕒</span>
+            <div>
+              <h3>Customer Support</h3>
+              <p>Monday - Saturday</p>
+            </div>
+          </div>
+
+          <div class="contact-note">
+            <h3>NEED ASSISTANCE?</h3>
+            <p>
+              Send us your inquiry using the form. We appreciate your interest in
+              Hot Wheels Vault!
+            </p>
+          </div>
+        </div>
+
+        <div class="feedback-form">
+          <h2>SEND AN INQUIRY</h2>
+          <p>Complete the information below.</p>
+
+          <form id="inquiryForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inquiryName">Full Name</label>
+                <input type="text" id="inquiryName" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="form-group">
+                <label for="inquiryEmail">Email Address</label>
+                <input type="email" id="inquiryEmail" placeholder="Enter your email address" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryCategory">Inquiry Category</label>
+              <select id="inquiryCategory" required>
+                <option value="" disabled selected>Choose your inquiry</option>
+                <option value="General Question">General Question</option>
+                <option value="Car Collection">Car Collection</option>
+                <option value="Product Information">Product Information</option>
+                <option value="Website Problem">Website Problem</option>
+                <option value="Suggestions">Suggestions</option>
+                <option value="Complaints">Complaints</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inquirySubject">Subject</label>
+              <input type="text" id="inquirySubject" placeholder="What is your inquiry about?" required>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiryMessage">Your Inquiry</label>
+              <textarea id="inquiryMessage" rows="4" placeholder="Write your questions or concerns here..." required></textarea>
+            </div>
+
+            <button type="submit" class="feedback-btn">SUBMIT INQUIRY <span>➤</span></button>
+
+            <p id="inquiryStatus" class="feedback-status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>HOT WHEELS VAULT</strong>
+    <p>Small Cars. Big Passion.</p>
+    <p>© <span id="currentYear"></span> Hot Wheels Vault. All rights reserved.</p>
+    <small>Independent demo storefront; not affiliated with or endorsed by Mattel.</small>
+  </footer>
+
+  <script>
+    // Display current year
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Form submit
+    var inquiryForm = document.getElementById("inquiryForm");
+    var statusMessage = document.getElementById("inquiryStatus");
+
+    inquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var name = document.getElementById("inquiryName").value.trim();
+      var email = document.getElementById("inquiryEmail").value.trim();
+      var category = document.getElementById("inquiryCategory").value;
+      var subject = document.getElementById("inquirySubject").value.trim();
+      var message = document.getElementById("inquiryMessage").value.trim();
+
+      if (name === "" || email === "" || category === "" || subject === "" || message === "") {
+        statusMessage.textContent = "Please complete all fields.";
+        statusMessage.className = "feedback-status error";
+        return;
+      }
+
+      var inquiry = {
+        name: name,
+        email: email,
+        category: category,
+        subject: subject,
+        message: message,
+        date: new Date().toLocaleString()
+      };
+
+      var inquiries = JSON.parse(localStorage.getItem("hotWheelsInquiries")) || [];
+      inquiries.push(inquiry);
+      localStorage.setItem("hotWheelsInquiries", JSON.stringify(inquiries));
+
+      statusMessage.textContent = "✓ Your inquiry has been submitted successfully! Thank you.";
+      statusMessage.className = "feedback-status success";
+      inquiryForm.reset();
+    });
+  </script>
+
+</body>
+</html>
